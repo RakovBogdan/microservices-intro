@@ -3,6 +3,9 @@ kind: ConfigMap
 metadata:
   name: env-config
   namespace: {{ .Values.namespace }}
+  labels:
+    date: {{ include "mp3-services.date" . | quote }}
+    version: {{ include "mp3-services.version" . | quote }}
 data:
   RESOURCES_DB_URL: resource-db
   RESOURCES_DB_PORT: "5433"
