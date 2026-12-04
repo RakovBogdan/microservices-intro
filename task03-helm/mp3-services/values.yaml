@@ -1,0 +1,5 @@
+replicaCount: 2
+namespace: k8s-program-bohdan
+nodePorts:
+  resourceService: 30080
+  songService: 30081
