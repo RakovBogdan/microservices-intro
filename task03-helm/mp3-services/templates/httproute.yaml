@@ -21,4 +21,17 @@ spec:
       backendRefs:
         - name: song-service
           port: 8081
-
+    # added to demonstrate the ReplacePrefixMatch
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/resources
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /resources
+      backendRefs:
+        - name: resource-service
+          port: 8080
