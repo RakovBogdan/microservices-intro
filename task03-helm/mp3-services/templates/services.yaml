@@ -4,13 +4,12 @@ metadata:
   name: resource-service
   namespace: {{ .Values.namespace }}
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: resource-service
   ports:
     - port: 8080
       targetPort: 8080
-      nodePort: {{ .Values.nodePorts.resourceService }}
 ---
 apiVersion: v1
 kind: Service
@@ -18,13 +17,12 @@ metadata:
   name: song-service
   namespace: {{ .Values.namespace }}
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: song-service
   ports:
     - port: 8081
       targetPort: 8081
-      nodePort: {{ .Values.nodePorts.songService }}
 ---
 apiVersion: v1
 kind: Service
